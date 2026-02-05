@@ -1,0 +1,46 @@
+﻿<Window x:Class="MagazynierApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="System Zarządzania Magazynem" Height="550" Width="900" Background="#F4F7F9">
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0" Margin="0,0,15,0">
+            <TextBlock DockPanel.Dock="Top" Text="Magazyn Towarów" FontSize="24" FontWeight="Bold" Margin="0,0,0,15" Foreground="#2C3E50"/>
+
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                <Label Content="Szybkie wyszukiwanie (nazwa):" FontWeight="SemiBold"/>
+                <TextBox x:Name="TxtSzukaj" Padding="6" TextChanged="TxtSzukaj_TextChanged" Background="White"/>
+            </StackPanel>
+
+            <ListBox x:Name="ListaProduktow" SelectionChanged="ListaProduktow_SelectionChanged" BorderBrush="#D1D9E0" BorderThickness="1"/>
+
+            <Button Content="USUŃ WYBRANY TOWAR" Click="Usun_Click" Margin="0,10,0,0" Height="35" Background="#FF6B6B" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+        </DockPanel>
+
+        <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="20" BorderBrush="#D1D9E0" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Dane produktu" FontSize="18" FontWeight="Bold" Margin="0,0,0,20" Foreground="#34495E"/>
+
+                <Label Content="Nazwa produktu:"/>
+                <TextBox x:Name="InpNazwa" Margin="0,0,0,12" Padding="5"/>
+
+                <Label Content="Kod EAN (Unikalny):"/>
+                <TextBox x:Name="InpEAN" Margin="0,0,0,12" Padding="5"/>
+
+                <Label Content="Ilość w magazynie:"/>
+                <TextBox x:Name="InpIlosc" Margin="0,0,0,12" Padding="5"/>
+
+                <Label Content="Cena jednostkowa (zł):"/>
+                <TextBox x:Name="InpCena" Margin="0,0,0,20" Padding="5"/>
+
+                <Button Content="ZAPISZ / AKTUALIZUJ" Click="Zapisz_Click" Height="50" Background="#27AE60" Foreground="White" FontWeight="Bold" Cursor="Hand" BorderThickness="0"/>
+
+                <TextBlock x:Name="LblStatus" Foreground="#E67E22" Margin="0,15,0,0" TextWrapping="Wrap" FontWeight="Bold" TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
